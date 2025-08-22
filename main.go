@@ -12,7 +12,6 @@ import (
 	"github.com/gorilla/mux"
 )
 
-// Configuration constants
 const (
 	// Server port to listen on
 	serverPort = ":8080"
@@ -21,8 +20,6 @@ const (
 	websocketEndpoint = "/connect"
 )
 
-// main is the entry point of the application
-// It starts the Solana event listener in a goroutine and then starts the HTTP server
 func main() {
 	fmt.Println("Starting Nova Frontend Trial Task...")
 
@@ -33,8 +30,6 @@ func main() {
 	startServer()
 }
 
-// startServer initializes and starts the HTTP server with WebSocket support
-// It sets up routing and handles graceful shutdown
 func startServer() {
 	// Create a new router with strict slash handling
 	handler := mux.NewRouter().StrictSlash(true)
@@ -62,7 +57,6 @@ func startServer() {
 	waitForShutdown(server)
 }
 
-// waitForShutdown waits for OS signals and gracefully shuts down the server
 func waitForShutdown(server *http.Server) {
 	// Create a channel to listen for interrupt signals
 	sigChan := make(chan os.Signal, 1)
